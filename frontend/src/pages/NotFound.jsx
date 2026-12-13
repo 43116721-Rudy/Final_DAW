@@ -1,0 +1,2 @@
+import { Link } from 'react-router-dom';
+export function NotFoundPage() { return <section className="not-found"><span className="not-found__number">404</span><p className="eyebrow">Ruta no encontrada</p><h1>Este camino todavía no está en la agenda.</h1><p>Regresa al inicio para seguir explorando la vida académica de UNALBE.</p><Link className="btn btn-primary" to="/">Volver al inicio</Link></section>; }

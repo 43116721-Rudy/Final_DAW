@@ -1,0 +1,17 @@
+Options -Indexes
+RewriteEngine On
+AddDefaultCharset UTF-8
+
+# La API PHP está fuera del documento público de la SPA, pero se expone por /api.
+RewriteRule ^api(?:/(.*))?$ backend/public/index.php?route=$1 [QSA,L]
+
+# Denegar descargas de archivos privados o de desarrollo.
+RewriteRule ^(?:backend/src|backend/tests|database|docs|evidencias|frontend/src|\.git)(?:/|$) - [F,L]
+<FilesMatch "(^|/)(?:\.env|.*\.sql|composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
+
+# React Router: las rutas de la aplicación regresan al documento de entrada.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . index.html [L]

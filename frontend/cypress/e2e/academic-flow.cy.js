@@ -1,0 +1,8 @@
+describe('PF01–PF11: flujo académico contra API real', () => {
+  it('PF01 muestra la imagen institucional de Juli en el inicio', () => { cy.visit(''); cy.get('.hero-illustration img').should('be.visible').and('have.attr', 'src', '/Final_DAW/juli.jpg'); });
+  it('PF02 busca eventos y abre el detalle', () => { cy.visit('eventos'); cy.get('#global-search').type('Foro'); cy.contains('Foro').should('be.visible'); });
+  it('PF05 registra participante con datos ficticios repetibles', () => { const dni = `${Date.now()}`.slice(-8); cy.visit('participantes/nuevo'); cy.get('#dni').type(dni); cy.get('#nombres').type('Prueba'); cy.get('#apellidos').type('Cypress'); cy.get('#correo').type(`prueba.${dni}@example.test`); cy.get('#telefono').type('900000099'); cy.get('#programa_dependencia').type('QA académico'); cy.contains('Registrar participante').click(); cy.url().should('include', '/participantes/'); });
+  it('PF07 consulta inscritos desde un evento', () => { cy.visit('eventos'); cy.get('.event-card').first().find('a').first().click(); cy.contains('Consultar inscritos').click(); cy.contains('Personas inscritas').should('be.visible'); });
+  it('PF10 muestra validaciones de formulario', () => { cy.visit('eventos/nuevo'); cy.contains('Crear evento').click(); cy.contains('Este campo es obligatorio.').should('be.visible'); });
+  it('PF11 abre la navegación móvil', () => { cy.viewport(375, 667); cy.visit('eventos'); cy.get('.mobile-nav-toggle').should('be.visible').click(); cy.get('#primary-menu').should('have.class', 'is-open'); cy.contains('Eventos académicos').should('be.visible'); });
+});

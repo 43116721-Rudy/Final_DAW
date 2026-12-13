@@ -1,0 +1,7 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AppLayout } from './layouts/AppLayout';
+import { DashboardPage, EventDetailPage, EventEnrollmentsPage, EventFormPage, EventsPage, EnrollmentsPage, NewEnrollmentPage, ParticipantDetailPage, ParticipantFormPage, ParticipantsPage } from './pages/Pages';
+import { NotFoundPage } from './pages/NotFound';
+
+const basename = (import.meta.env.BASE_URL || '/').replace(/\/$/, '') || '/';
+export default function App() { return <BrowserRouter basename={basename === '/' ? undefined : basename}><Routes><Route element={<AppLayout />}><Route index element={<DashboardPage />} /><Route path="eventos" element={<EventsPage />} /><Route path="eventos/nuevo" element={<EventFormPage />} /><Route path="eventos/:id" element={<EventDetailPage />} /><Route path="eventos/:id/editar" element={<EventFormPage />} /><Route path="eventos/:id/inscritos" element={<EventEnrollmentsPage />} /><Route path="participantes" element={<ParticipantsPage />} /><Route path="participantes/nuevo" element={<ParticipantFormPage />} /><Route path="participantes/:id" element={<ParticipantDetailPage />} /><Route path="inscripciones" element={<EnrollmentsPage />} /><Route path="inscripciones/nueva" element={<NewEnrollmentPage />} /><Route path="404" element={<NotFoundPage />} /><Route path="*" element={<Navigate to="/404" replace />} /></Route></Routes></BrowserRouter>; }

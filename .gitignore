@@ -1,0 +1,33 @@
+# Dependencias y salidas generadas
+node_modules/
+frontend/node_modules/
+frontend/dist/
+coverage/
+.phpunit.result.cache
+
+# Build generado por Vite en la raíz pública de XAMPP
+/assets/
+/index.html
+
+# Reportes de cobertura generados localmente
+evidencias/cobertura/
+
+# Configuración local y secretos
+.env
+**/.env
+!.env.example
+
+# Evidencias temporales
+evidencias/**/*.tmp
+evidencias/**/*.log
+
+# Sistema operativo / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json
+
+# GitHub Pages/Sites metadata no usado en este proyecto local
+.openai/
